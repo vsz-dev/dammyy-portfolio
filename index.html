@@ -178,6 +178,33 @@
     .gallery .nft-grid{margin-top:0}
     .detail[hidden],.gallery-view[hidden]{display:none}
     @media (max-width:820px){.nft-teaser{grid-template-columns:1fr}.nft-collage{min-height:240px}.nft-teaser-copy{padding:30px 26px}}
+    /* On-chain / OpenSea stats */
+    .os-block{margin-top:22px;border:1px solid var(--line);border-radius:28px;padding:36px;background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+    .os-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px}
+    .os-head h3{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.1;margin:0}
+    .os-snapshot{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--lime)}
+    .os-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+    .os-stat{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg-2)}
+    .os-stat b{display:block;font-family:var(--font-display);font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.05;color:var(--mint)}
+    .os-stat span{display:block;margin-top:8px;color:var(--muted);font-size:.92rem}
+    .os-wallets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+    .os-wallet{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--panel);text-decoration:none;transition:transform .25s,border-color .25s}
+    a.os-wallet:hover{transform:translateY(-3px);border-color:rgba(124,255,178,.5)}
+    .os-wallet strong{font-family:var(--font-display);font-size:1.1rem}
+    .os-wallet code{font-family:var(--font-mono);font-size:.78rem;color:var(--faint);word-break:break-all}
+    .os-wallet span{color:var(--muted);font-size:.94rem}
+    .os-wallet .os-link{font-family:var(--font-mono);font-size:.78rem;color:var(--mint);text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+    .os-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+    .os-panel{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg-2)}
+    .os-panel h4{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin:0 0 14px}
+    .os-trade{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+    .os-trade:last-child{border-bottom:0;padding-bottom:0}
+    .os-trade p{margin:0;color:var(--muted);font-size:.95rem}
+    .os-trade strong{color:var(--text)}
+    .os-trade b{font-family:var(--font-display);color:var(--mint);white-space:nowrap}
+    .os-note{color:var(--faint);font-size:.88rem;margin:20px 0 0;max-width:78ch}
+    @media (max-width:900px){.os-grid{grid-template-columns:repeat(2,1fr)}.os-wallets{grid-template-columns:1fr}.os-cols{grid-template-columns:1fr}}
+    @media (max-width:560px){.os-block{padding:26px 20px}.os-grid{grid-template-columns:1fr 1fr;gap:10px}.os-stat{padding:16px}}
     dialog.lightbox{border:1px solid var(--line-strong);border-radius:24px;background:var(--dialog-bg);color:var(--text);padding:0;max-width:min(920px,calc(100vw - 32px));width:100%}
     dialog.lightbox::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
     .lightbox-media{background:var(--media-bg);display:grid;place-items:center}
@@ -402,12 +429,12 @@
             <div class="tags"><span class="tag">PWA</span><span class="tag">Supabase</span><span class="tag">Admin dashboard</span></div>
             <span class="project-link">Visit site ↗</span>
           </a>
-          <article class="project reveal">
-            <div class="project-top"><h3>Christmas Giveaway</h3><span class="status lime">Built</span></div>
+          <a class="project reveal" href="https://christmas-giveaway.pages.dev/" target="_blank" rel="noopener">
+            <div class="project-top"><h3>Christmas Giveaway</h3><span class="status">Live</span></div>
             <p>A festive prank site: pick your currency, spin the prize wheel, watch the fake transfer process — then the reveal. Pure Christmas fun, no data collected.</p>
             <div class="tags"><span class="tag">Fun build</span><span class="tag">Canvas</span><span class="tag">Sharing</span></div>
-            <span class="project-link">Deploying soon</span>
-          </article>
+            <span class="project-link">Visit site ↗</span>
+          </a>
           <a class="project reveal" href="https://mint-raider.veezdev.workers.dev/" target="_blank" rel="noopener">
             <div class="project-top"><h3>Mint Raider</h3><span class="status">Live</span></div>
             <p>Track wallet mints, check eligible mints by time period and view wallet history without connecting a wallet.</p>
@@ -526,6 +553,53 @@
             <img src="assets/nfts/nft-06.webp" alt="" loading="lazy">
           </span>
         </button>
+
+        <div class="os-block reveal" aria-label="On-chain and OpenSea stats">
+          <div class="os-head">
+            <h3>On-chain / OpenSea</h3>
+            <span class="os-snapshot">Snapshot · 24 Dec 2026</span>
+          </div>
+          <div class="os-grid">
+            <div class="os-stat"><b>405</b><span>Items held across 3 wallets</span></div>
+            <div class="os-stat"><b>3</b><span>Public wallets tracked</span></div>
+            <div class="os-stat"><b>+1,280%</b><span>Best trade return — TMO: Initiates #5828</span></div>
+            <div class="os-stat"><b>41</b><span>Minted pieces in the gallery above</span></div>
+          </div>
+          <div class="os-wallets">
+            <a class="os-wallet" href="https://opensea.io/vee-ess-zee?addresses=0x3a402e8c0c4ebea84a345ebee028cb8e1c30b788" target="_blank" rel="noopener">
+              <strong>vee-ess-zee</strong>
+              <code>0x3a402e8c0c4ebea84a345ebee028cb8e1c30b788</code>
+              <span>200 items · portfolio $84.27 at snapshot</span>
+              <span class="os-link">OpenSea profile ↗</span>
+            </a>
+            <a class="os-wallet" href="https://opensea.io/0x6a05082bf8c1994d54a4af8594d7480670f61d01" target="_blank" rel="noopener">
+              <strong>0x6a05…1d01</strong>
+              <code>0x6a05082bf8c1994d54a4af8594d7480670f61d01</code>
+              <span>184 items · portfolio $78.59 at snapshot</span>
+              <span class="os-link">OpenSea profile ↗</span>
+            </a>
+            <a class="os-wallet" href="https://opensea.io/vee-ess-zee?addresses=0xb5fe0ececd0638421a4947d5a0b4e33ea68c38d2" target="_blank" rel="noopener">
+              <strong>dammyy_vsz</strong>
+              <code>0xb5Fe0ececD0638421A4947d5A0B4E33ea68c38D2</code>
+              <span>21 items held</span>
+              <span class="os-link">OpenSea profile ↗</span>
+            </a>
+          </div>
+          <div class="os-cols">
+            <div class="os-panel">
+              <h4>Best trades</h4>
+              <div class="os-trade"><p><strong>TMO: Initiates #5828</strong><br>$7.76 → $107.09</p><b>+1,280%</b></div>
+              <div class="os-trade"><p><strong>Vamp #1650</strong><br>Closed trade on 0x6a05…1d01</p><b>+330%</b></div>
+            </div>
+            <div class="os-panel">
+              <h4>Collections in the wallets</h4>
+              <div class="tags">
+                <span class="tag">TMO: Initiates</span><span class="tag">Companions by WFit</span><span class="tag">Cubist Hoods</span><span class="tag">STASH</span><span class="tag">Reject Bunnies</span><span class="tag">Hoodween</span><span class="tag">The Uncommons</span><span class="tag">Pixel Theory</span><span class="tag">Blocky Buddies</span><span class="tag">Sack of Chaos</span><span class="tag">Tree of Time</span><span class="tag">Big Potato</span><span class="tag">Psych Apes</span>
+              </div>
+            </div>
+          </div>
+          <p class="os-note">Snapshot taken 24 December 2026 from public OpenSea data — holdings and values move with the market, so check the linked profiles for live numbers. Some trades show a $0 cost basis on OpenSea (airdrops, free mints and transfers in), which can overstate profit on those pieces; the trades highlighted above had a real purchase cost.</p>
+        </div>
       </div>
     </section>
 
