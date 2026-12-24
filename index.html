@@ -1,615 +1,762 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oluwadamilarey — Dev + Designer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rey — Software Developer for Web3</title>
+  <meta name="description" content="Rey is a Lagos-based software developer building Web3 tools, NFT tools, creator tools and websites for businesses. Also a Web3 community manager and moderator, available worldwide.">
+  <meta name="author" content="Rey">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#070907">
+  <!-- TODO after deploying: add the real canonical URL, og:url and a 1200x630 og:image. -->
+  <meta property="og:title" content="Rey — Software Developer for Web3">
+  <meta property="og:description" content="I code. I build. I ship. Web3 tools, NFT tools, creator tools and business websites.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@Dammyy_vsz">
+  <meta name="twitter:title" content="Rey — Software Developer for Web3">
+  <meta name="twitter:description" content="Software developer building Web3 tools, NFT tools, creator tools and business websites.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070907'/%3E%3Ctext x='30' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%23f2f5ef' text-anchor='middle'%3ER%3C/text%3E%3Ccircle cx='48' cy='44' r='5' fill='%23ccff00'/%3E%3C/svg%3E">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('rey-theme') || 'dark'; }
+    catch (e) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#070907; --bg-2:#0c100c; --panel:#101510; --panel-2:#141a14;
+      --text:#f2f5ef; --muted:#a9b4a5; --faint:#778276;
+      --line:rgba(242,245,239,.11); --line-strong:rgba(242,245,239,.2);
+      --mint:#7cffb2; --lime:#ccff00; --lime-bg:#ccff00; --ink:#071007; --on-mint:#07130b;
+      --nav-bg:rgba(7,9,7,.82); --menu-bg:rgba(10,13,10,.97);
+      --dialog-bg:#0b0f0b; --dialog-head:rgba(11,15,11,.94); --media-bg:#0a0d0a;
+      --glow-1:rgba(124,255,178,.13); --glow-2:rgba(204,255,0,.055);
+      --radius:22px; --max:1180px;
+      --font-display:"Syne",system-ui,sans-serif;
+      --font-body:"DM Sans",system-ui,sans-serif;
+      --font-mono:"DM Mono",ui-monospace,monospace;
+    }
+    :root[data-theme="light"]{
+      --bg:#f4f7ef; --bg-2:#eaf2e2; --panel:#ffffff; --panel-2:#eef4e7;
+      --text:#10160f; --muted:#455243; --faint:#68755f;
+      --line:rgba(16,22,15,.13); --line-strong:rgba(16,22,15,.24);
+      --mint:#07834e; --lime:#4f7a00; --on-mint:#ffffff;
+      --nav-bg:rgba(244,247,239,.86); --menu-bg:rgba(255,255,255,.98);
+      --dialog-bg:#fbfdf8; --dialog-head:rgba(251,253,248,.95); --media-bg:#e7eee0;
+      --glow-1:rgba(7,131,78,.14); --glow-2:rgba(204,255,0,.22);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:96px}
+    body{
+      margin:0;background:
+        radial-gradient(900px 520px at 85% -5%,var(--glow-1),transparent 62%),
+        radial-gradient(700px 460px at -10% 28%,var(--glow-2),transparent 60%),
+        var(--bg);
+      color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.65;
+      -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    }
+    ::selection{background:var(--lime-bg);color:var(--ink)}
+    a{color:inherit}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:6px}
+    .skip-link{position:fixed;left:16px;top:-60px;z-index:100;background:var(--lime-bg);color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:600;text-decoration:none;transition:top .2s}
+    .skip-link:focus{top:16px}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
 
-  :root {
-    --black: #0a0a0a;
-    --white: #f5f0e8;
-    --accent: #e8ff47;
-    --accent2: #ff6b35;
-    --muted: #5a5a5a;
-    --border: rgba(245,240,232,0.12);
-    --font-display: 'Bebas Neue', sans-serif;
-    --font-body: 'DM Sans', sans-serif;
-    --font-mono: 'DM Mono', monospace;
-  }
+    /* Nav */
+    .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+    .nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(16px);border-color:var(--line)}
+    .nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .logo{font-family:var(--font-display);font-weight:800;font-size:1.35rem;letter-spacing:.04em;text-decoration:none}
+    .logo span{color:var(--lime)}
+    .nav-links{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500;transition:color .2s}
+    .nav-links a:hover{color:var(--text)}
+    .nav-cta{border:1px solid var(--line-strong);border-radius:999px;padding:9px 18px;text-decoration:none;font-size:.92rem;font-weight:600;transition:.2s}
+    .nav-cta:hover{border-color:var(--mint);color:var(--mint)}
+    .theme-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:999px;padding:9px 16px;background:transparent;color:var(--text);font-family:inherit;font-size:.92rem;font-weight:600;cursor:pointer;transition:.2s}
+    .theme-toggle:hover{border-color:var(--mint);color:var(--mint)}
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .nav-toggle{display:none;background:none;border:1px solid var(--line-strong);border-radius:12px;width:44px;height:44px;cursor:pointer;padding:12px}
+    .nav-toggle span{display:block;height:2px;background:var(--text);margin:5px 0;transition:.25s}
 
-  html { scroll-behavior: smooth; }
+    /* Hero */
+    .hero{padding:168px 0 84px;position:relative}
+    .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.16;mask-image:radial-gradient(760px 480px at 30% 20%,#000,transparent 72%);pointer-events:none}
+    .hero .wrap{position:relative}
+    .pill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line-strong);border-radius:999px;padding:7px 15px;font-family:var(--font-mono);font-size:.8rem;letter-spacing:.04em;color:var(--muted)}
+    .pill i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(124,255,178,.55);animation:pulse 2.2s infinite}
+    @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(124,255,178,0)}100%{box-shadow:0 0 0 0 rgba(124,255,178,0)}}
+    h1{font-family:var(--font-display);font-size:clamp(5.2rem,17vw,13.5rem);line-height:.88;letter-spacing:-.035em;margin:26px 0 8px;font-weight:800}
+    h1 .dot{color:var(--lime)}
+    .hero-role{font-family:var(--font-display);font-size:clamp(1.55rem,4.4vw,3rem);font-weight:700;line-height:1.12;letter-spacing:-.02em;margin:0;max-width:820px}
+    .hero-role em{font-style:normal;color:var(--mint)}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,620px) auto;gap:36px;align-items:end;margin-top:38px}
+    .hero-desc{color:var(--muted);font-size:1.08rem;margin:0}
+    .hero-desc strong{color:var(--text);font-weight:600}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 24px;text-decoration:none;font-weight:600;font-size:.98rem;border:1px solid var(--line-strong);transition:transform .2s,background .2s,color .2s,border-color .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--lime-bg);border-color:var(--lime-bg);color:var(--ink)}
+    .btn-primary:hover{background:var(--mint);border-color:var(--mint);color:var(--on-mint)}
+    .btn-ghost:hover{border-color:var(--mint);color:var(--mint)}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:58px;padding-top:24px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:.82rem;color:var(--faint);letter-spacing:.03em}
+    .hero-meta b{color:var(--muted);font-weight:500}
 
-  body {
-    background: var(--black);
-    color: var(--white);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.6;
-    overflow-x: hidden;
-    cursor: none;
-  }
+    .marquee{border-block:1px solid var(--line);overflow:hidden;padding:15px 0;background:var(--bg-2)}
+    .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 60s linear infinite;will-change:transform;font-family:var(--font-display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.92rem;color:var(--muted)}
+    .marquee:hover .marquee-track{animation-play-state:paused}
+    .marquee-track span{padding:0 22px;white-space:nowrap}
+    .marquee-track b{color:var(--lime);font-weight:400}
+    @keyframes scroll{to{transform:translateX(-50%)}}
 
-  /* Custom cursor */
-  .cursor {
-    position: fixed;
-    top: 0; left: 0;
-    width: 12px; height: 12px;
-    background: var(--accent);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease;
-    mix-blend-mode: difference;
-  }
-  .cursor.hover {
-    width: 40px; height: 40px;
-    background: var(--accent);
-  }
+    section{padding:104px 0}
+    .label{display:flex;align-items:center;gap:14px;font-family:var(--font-mono);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:34px}
+    .label::after{content:"";height:1px;flex:1;background:var(--line)}
+    h2{font-family:var(--font-display);font-size:clamp(2.3rem,5.6vw,4.3rem);line-height:1.02;letter-spacing:-.025em;margin:0 0 22px;font-weight:800}
+    h2 .accent{color:var(--mint)}
+    .lead{color:var(--muted);font-size:1.08rem;max-width:680px;margin:0}
+    .lead + .lead{margin-top:16px}
+    .lead strong{color:var(--text);font-weight:600}
 
-  /* Noise texture overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 1000;
-    opacity: 0.4;
-  }
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+    .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:54px}
+    .principle{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+    .principle .num{font-family:var(--font-mono);color:var(--lime);font-size:.82rem}
+    .principle h3{font-family:var(--font-display);font-size:1.45rem;margin:12px 0 8px}
+    .principle p{color:var(--muted);margin:0;font-size:.98rem}
 
-  /* ---- NAV ---- */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 24px 48px;
-    z-index: 100;
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(12px);
-    background: rgba(10,10,10,0.7);
-  }
-  .nav-logo {
-    font-family: var(--font-display);
-    font-size: 22px;
-    letter-spacing: 2px;
-    color: var(--white);
-    text-decoration: none;
-  }
-  .nav-logo span { color: var(--accent); }
-  .nav-links { display: flex; gap: 32px; list-style: none; }
-  .nav-links a {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--accent); }
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px}
+    .card{border:1px solid var(--line);border-radius:var(--radius);padding:32px;background:var(--panel);transition:transform .25s,border-color .25s}
+    .card:hover{transform:translateY(-4px);border-color:rgba(124,255,178,.45)}
+    .card .num{font-family:var(--font-mono);font-size:.82rem;color:var(--lime)}
+    .card h3{font-family:var(--font-display);font-size:1.65rem;line-height:1.15;margin:16px 0 10px}
+    .card p{color:var(--muted);margin:0}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+    .tag{font-family:var(--font-mono);font-size:.76rem;color:var(--muted);border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px}
 
-  /* ---- HERO ---- */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 0 48px 80px;
-    position: relative;
-    overflow: hidden;
-  }
+    .work-list{margin-top:44px;border-top:1px solid var(--line)}
+    .work{display:grid;grid-template-columns:70px 1fr auto;gap:26px;align-items:center;padding:34px 8px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s,padding .2s}
+    a.work:hover{background:rgba(124,255,178,.035);padding-left:18px}
+    .work .num{font-family:var(--font-mono);color:var(--faint);font-size:.85rem}
+    .work h3{font-family:var(--font-display);font-size:clamp(1.6rem,3.6vw,2.5rem);margin:0 0 6px;line-height:1.08}
+    .work p{color:var(--muted);margin:0;max-width:680px}
+    .status{font-family:var(--font-mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mint);border:1px solid rgba(124,255,178,.4);border-radius:999px;padding:7px 14px;white-space:nowrap}
+    .status.lime{color:var(--lime);border-color:rgba(204,255,0,.4)}
 
-  .hero-bg-text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-family: var(--font-display);
-    font-size: clamp(120px, 22vw, 300px);
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(245,240,232,0.04);
-    white-space: nowrap;
-    pointer-events: none;
-    user-select: none;
-    animation: float 8s ease-in-out infinite;
-  }
 
-  @keyframes float {
-    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
-    50% { transform: translate(-50%, -50%) translateY(-20px); }
-  }
+    /* NFT gallery */
+    .nft-count{font-family:var(--font-mono);font-size:.82rem;color:var(--lime);letter-spacing:.08em;text-transform:uppercase;margin-top:18px}
+    .nft-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .nft-card{appearance:none;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel);padding:0;color:var(--text);font-family:inherit;transition:transform .25s,border-color .25s}
+    .nft-card:hover{transform:translateY(-4px);border-color:rgba(124,255,178,.5)}
+    .nft-media{position:relative;aspect-ratio:1;overflow:hidden;background:var(--media-bg)}
+    .nft-media img,.nft-media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+    .nft-card:hover .nft-media img,.nft-card:hover .nft-media video{transform:scale(1.045)}
+    .nft-badge{position:absolute;top:12px;right:12px;background:rgba(7,9,7,.78);border:1px solid var(--line-strong);border-radius:999px;padding:4px 10px;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+    .nft-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 17px}
+    .nft-caption strong{font-family:var(--font-display);font-size:1rem}
+    .nft-caption span{font-family:var(--font-mono);font-size:.74rem;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+    .nft-card:hover .nft-caption span{color:var(--mint)}
 
-  .hero-tag {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 16px;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.2s;
-  }
+    .nft-teaser{display:grid;grid-template-columns:1.05fr .95fr;gap:0;width:100%;margin-top:42px;padding:0;text-align:left;cursor:pointer;overflow:hidden;border:1px solid var(--line-strong);border-radius:28px;background:linear-gradient(135deg,rgba(124,255,178,.09),rgba(204,255,0,.04) 55%,transparent),var(--panel);color:var(--text);font-family:inherit;transition:transform .25s,border-color .25s}
+    .nft-teaser:hover{transform:translateY(-4px);border-color:rgba(124,255,178,.55)}
+    .nft-teaser-copy{padding:42px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
+    .nft-teaser-copy h3{font-family:var(--font-display);font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.05;letter-spacing:-.02em}
+    .nft-teaser-copy p{color:var(--muted);max-width:44ch}
+    .nft-open{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:13px 22px;border-radius:999px;background:var(--mint);color:var(--on-mint);font-weight:700}
+    .nft-teaser:hover .nft-open{background:var(--lime-bg);color:var(--ink)}
+    .nft-collage{display:grid;grid-template-columns:1fr 1fr;gap:4px;min-height:340px}
+    .nft-collage img{width:100%;height:100%;object-fit:cover;display:block}
+    dialog.gallery{border:1px solid var(--line-strong);border-radius:26px;background:var(--dialog-bg);color:var(--text);padding:0;width:min(1120px,calc(100vw - 28px));max-height:calc(100dvh - 28px)}
+    dialog.gallery::backdrop{background:rgba(0,0,0,.84);backdrop-filter:blur(6px)}
+    .gallery-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:var(--dialog-head);border-bottom:1px solid var(--line)}
+    .gallery-head h3{font-family:var(--font-display);font-size:1.5rem}
+    .gallery-head p{color:var(--muted);font-size:.92rem}
+    .gallery-body{overflow-y:auto;max-height:calc(100dvh - 140px);padding:22px 24px 28px}
+    .gallery .nft-grid{margin-top:0}
+    .detail[hidden],.gallery-view[hidden]{display:none}
+    @media (max-width:820px){.nft-teaser{grid-template-columns:1fr}.nft-collage{min-height:240px}.nft-teaser-copy{padding:30px 26px}}
+    dialog.lightbox{border:1px solid var(--line-strong);border-radius:24px;background:var(--dialog-bg);color:var(--text);padding:0;max-width:min(920px,calc(100vw - 32px));width:100%}
+    dialog.lightbox::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
+    .lightbox-media{background:var(--media-bg);display:grid;place-items:center}
+    .lightbox-media img,.lightbox-media video{width:100%;max-height:76vh;object-fit:contain;display:block}
+    .lightbox-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px}
+    .lightbox-title{font-family:var(--font-display);font-size:1.15rem}
+    .lightbox-sub{color:var(--muted);font-size:.9rem}
+    .lightbox-actions{display:flex;gap:8px}
+    .icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:transparent;color:var(--text);cursor:pointer;font-size:1.05rem;transition:.2s}
+    .icon-btn:hover{border-color:var(--mint);color:var(--mint)}
+    @media (max-width:900px){.nft-grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:620px){.nft-grid{grid-template-columns:repeat(2,1fr);gap:11px}.nft-caption{padding:12px 13px}.nft-caption span{display:none}}
 
-  .hero-name {
-    font-family: var(--font-display);
-    font-size: clamp(56px, 10vw, 140px);
-    line-height: 0.9;
-    letter-spacing: 2px;
-    margin-bottom: 32px;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.4s;
-  }
-  .hero-name .accent { color: var(--accent); }
-  .hero-name .dim { color: var(--muted); font-size: 0.55em; }
 
-  .hero-bottom {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 40px;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.6s;
-  }
+    /* Merged real content */
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+    .process article{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--bg-2)}
+    .process .num{font-family:var(--font-mono);color:var(--lime);font-size:.82rem}
+    .process h3{font-family:var(--font-display);margin:10px 0 6px;font-size:1.25rem}
+    .process p{color:var(--muted);margin:0;font-size:.95rem}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px}
+    .project{display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:var(--panel);text-decoration:none;transition:transform .25s,border-color .25s}
+    a.project:hover{transform:translateY(-4px);border-color:rgba(124,255,178,.5)}
+    .project-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .project h3{font-family:var(--font-display);font-size:1.7rem;margin:0;line-height:1.1}
+    .project p{color:var(--muted);margin:0;flex:1}
+    .project .tags{margin-top:0}
+    .project-link{font-family:var(--font-mono);font-size:.82rem;color:var(--mint);text-transform:uppercase;letter-spacing:.06em}
+    .exp-list{margin-top:44px;border-top:1px solid var(--line)}
+    .exp{display:grid;grid-template-columns:190px 1fr;gap:34px;padding:34px 8px;border-bottom:1px solid var(--line)}
+    .exp-date{font-family:var(--font-mono);font-size:.84rem;color:var(--faint);padding-top:6px}
+    .exp h3{font-family:var(--font-display);font-size:1.65rem;margin:0 0 4px}
+    .exp .company{color:var(--mint);font-weight:600;margin-bottom:10px}
+    .exp p{color:var(--muted);margin:0;max-width:760px}
+    .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+    .case{border:1px solid var(--line);border-radius:var(--radius);padding:32px;background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+    .case .cat{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
+    .case h3{font-family:var(--font-display);font-size:2rem;margin:12px 0 8px}
+    .case>p{color:var(--muted);margin:0 0 18px}
+    .case ul{margin:0;padding-left:20px;color:var(--muted);display:grid;gap:9px}
+    .case li::marker{color:var(--mint)}
+    .case .status{display:inline-block;margin-top:22px}
+    .stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+    .stack-card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--panel)}
+    .stack-card h3{font-family:var(--font-display);font-size:1.3rem;margin:0 0 16px}
+    .contact-links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:34px}
+    .contact-link{display:flex;justify-content:space-between;gap:16px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:16px 20px;background:var(--bg-2);color:var(--text);text-decoration:none;font-family:inherit;font-size:1rem;cursor:pointer;text-align:left;transition:border-color .2s,transform .2s}
+    .contact-link:hover{border-color:rgba(124,255,178,.5);transform:translateY(-2px)}
+    .contact-link b{font-family:var(--font-display)}
+    .contact-link span{color:var(--muted);font-family:var(--font-mono);font-size:.82rem;word-break:break-all}
+    .onchain{margin-top:16px;border:1px dashed var(--line-strong);border-radius:16px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+    .onchain code{font-family:var(--font-mono);font-size:.82rem;color:var(--muted);word-break:break-all}
+    @media (max-width:900px){.process,.project-grid,.case-grid,.stack-grid{grid-template-columns:1fr}.exp{grid-template-columns:1fr;gap:10px}.contact-links{grid-template-columns:1fr}}
 
-  .hero-desc {
-    max-width: 420px;
-    font-size: 16px;
-    font-weight: 300;
-    color: rgba(245,240,232,0.65);
-    line-height: 1.8;
-  }
-  .hero-desc strong { color: var(--white); font-weight: 500; }
+    .focus{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
+    .focus span{border:1px solid var(--line-strong);border-radius:999px;padding:10px 18px;color:var(--muted);font-size:.95rem;transition:.2s}
+    .focus span:hover{color:var(--on-mint);background:var(--mint);border-color:var(--mint)}
 
-  .hero-cta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 12px;
-    flex-shrink: 0;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 28px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: 1px solid var(--white);
-    color: var(--black);
-    background: var(--white);
-    transition: all 0.2s ease;
-    cursor: none;
-  }
-  .btn:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--black);
-    transform: translate(-3px, -3px);
-    box-shadow: 3px 3px 0 var(--accent2);
-  }
-  .btn-ghost {
-    background: transparent;
-    color: var(--white);
-  }
-  .btn-ghost:hover {
-    background: transparent;
-    border-color: var(--accent);
-    color: var(--accent);
-    box-shadow: 3px 3px 0 rgba(232,255,71,0.2);
-  }
+    .contact{padding-bottom:120px}
+    .contact-box{border:1px solid var(--line);border-radius:30px;padding:clamp(34px,6vw,72px);background:radial-gradient(560px 320px at 90% 0%,rgba(124,255,178,.14),transparent 65%),var(--panel)}
+    .contact-box h2{font-size:clamp(2.8rem,7vw,5.6rem)}
+    .contact-box .lead{margin-bottom:34px}
 
-  .scroll-hint {
-    position: absolute;
-    bottom: 32px;
-    right: 48px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 1s;
-  }
-  .scroll-line {
-    width: 1px;
-    height: 48px;
-    background: var(--muted);
-    animation: scrollDown 2s ease-in-out infinite;
-  }
-  @keyframes scrollDown {
-    0% { transform: scaleY(0); transform-origin: top; }
-    50% { transform: scaleY(1); transform-origin: top; }
-    51% { transform: scaleY(1); transform-origin: bottom; }
-    100% { transform: scaleY(0); transform-origin: bottom; }
-  }
+    footer{border-top:1px solid var(--line);padding:30px 0;color:var(--faint);font-size:.9rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    footer .hl{color:var(--muted)}
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.in{opacity:1;transform:none}
 
-  /* ---- ABOUT ---- */
-  .section {
-    padding: 120px 48px;
-    border-top: 1px solid var(--border);
-  }
-
-  .section-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 48px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-    max-width: 80px;
-  }
-
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-  }
-
-  .about-heading {
-    font-family: var(--font-display);
-    font-size: clamp(40px, 6vw, 80px);
-    line-height: 1;
-    letter-spacing: 1px;
-  }
-  .about-heading .accent { color: var(--accent); }
-
-  .about-text {
-    font-size: 17px;
-    font-weight: 300;
-    color: rgba(245,240,232,0.7);
-    line-height: 1.9;
-    margin-bottom: 24px;
-  }
-
-  .about-highlight {
-    display: inline-block;
-    background: var(--accent);
-    color: var(--black);
-    padding: 2px 8px;
-    font-weight: 500;
-  }
-
-  /* ---- SKILLS ---- */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-top: 48px;
-  }
-
-  .skill-card {
-    background: var(--black);
-    padding: 40px 32px;
-    transition: background 0.2s;
-    position: relative;
-    overflow: hidden;
-  }
-  .skill-card::before {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0;
-    width: 0; height: 2px;
-    background: var(--accent);
-    transition: width 0.3s ease;
-  }
-  .skill-card:hover { background: rgba(245,240,232,0.03); }
-  .skill-card:hover::before { width: 100%; }
-
-  .skill-number {
-    font-family: var(--font-display);
-    font-size: 48px;
-    color: rgba(232,255,71,0.15);
-    line-height: 1;
-    margin-bottom: 16px;
-  }
-  .skill-title {
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-    color: var(--white);
-  }
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .tag {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    padding: 4px 10px;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    letter-spacing: 0.5px;
-  }
-
-  /* ---- CONTACT ---- */
-  .contact-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .contact-heading {
-    font-family: var(--font-display);
-    font-size: clamp(48px, 7vw, 100px);
-    line-height: 0.95;
-    letter-spacing: 2px;
-  }
-  .contact-heading .accent { color: var(--accent); }
-
-  .contact-right { display: flex; flex-direction: column; gap: 16px; }
-
-  .social-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--border);
-    text-decoration: none;
-    color: var(--white);
-    transition: all 0.2s;
-    cursor: none;
-  }
-  .social-link:hover { color: var(--accent); padding-left: 12px; }
-  .social-link:hover .social-arrow { transform: rotate(-45deg); }
-
-  .social-platform {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 4px;
-  }
-  .social-handle { font-size: 16px; font-weight: 400; }
-  .social-arrow {
-    font-size: 20px;
-    transition: transform 0.2s;
-    color: var(--muted);
-  }
-
-  /* ---- FOOTER ---- */
-  footer {
-    padding: 40px 48px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .footer-copy {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: var(--muted);
-  }
-  .footer-copy span { color: var(--accent); }
-
-  /* ---- MOBILE ---- */
-  @media (max-width: 768px) {
-    nav { padding: 20px 24px; }
-    .nav-links { display: none; }
-    .hero { padding: 0 24px 60px; }
-    .hero-bottom { flex-direction: column; align-items: flex-start; }
-    .hero-cta { align-items: flex-start; }
-    .section { padding: 80px 24px; }
-    .about-grid { grid-template-columns: 1fr; gap: 40px; }
-    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
-    footer { flex-direction: column; gap: 12px; text-align: center; }
-    body { cursor: auto; }
-    .cursor { display: none; }
-  }
-</style>
+    @media (max-width:900px){
+      .hero-grid,.about-grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .principles{grid-template-columns:1fr}
+      .work{grid-template-columns:1fr;gap:12px}
+      .status{justify-self:start}
+    }
+    @media (max-width:760px){
+      section{padding:76px 0}
+      .hero{padding:132px 0 64px}
+      .nav-cta{display:none}
+      .nav-toggle{display:block}
+      .nav-links{position:absolute;top:72px;left:20px;right:20px;flex-direction:column;gap:0;background:var(--menu-bg);border:1px solid var(--line);border-radius:18px;padding:10px;opacity:0;pointer-events:none;transform:translateY(-8px);transition:.25s}
+      .nav-links.open{opacity:1;pointer-events:auto;transform:none}
+      .nav-links a{display:block;padding:13px 16px;font-size:1.02rem}
+      .btn{width:100%;justify-content:center}
+      .hero-meta{gap:8px 20px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      /* Rey wants the words strip moving even with reduced motion on. */
+      .marquee-track{animation:scroll 60s linear infinite!important}
+      .marquee:hover .marquee-track{animation-play-state:paused!important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#about">Skip to content</a>
 
-<div class="cursor" id="cursor"></div>
-
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="#">Dam<span>myy</span></a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg-text">DAMMYY</div>
-  <div class="hero-tag">&#9632; Available for work &nbsp;&nbsp; Worldwide &nbsp;&#127758;</div>
-  <h1 class="hero-name">
-    Oluwadami<span class="accent">-</span><br>
-    larey<br>
-    <span class="dim">aka Dammyy</span>
-  </h1>
-  <div class="hero-bottom">
-    <p class="hero-desc">
-      A <strong>Dev + Designer</strong> building things that look sharp and work even sharper.
-      I craft digital experiences where code meets creativity — one pixel, one function at a time.
-    </p>
-    <div class="hero-cta">
-      <a class="btn" href="#contact">Let's connect ↗</a>
-      <a class="btn btn-ghost" href="#skills">See my stack</a>
-    </div>
-  </div>
-  <div class="scroll-hint">
-    <div class="scroll-line"></div>
-    <span>Scroll</span>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="section" id="about">
-  <div class="section-label">01 — About</div>
-  <div class="about-grid">
-    <div class="about-heading">
-      I build.<br>I design.<br><span class="accent">I ship.</span>
-    </div>
-    <div>
-      <p class="about-text">
-        Hey — I'm Dammyy. A developer and designer based in <span class="about-highlight">Lagos, Nigeria</span>,
-        obsessed with building things that feel as good as they look.
-      </p>
-      <p class="about-text">
-        I sit at the intersection of engineering and design — which means I care just as much
-        about clean code as I do about clean interfaces. This site is just the beginning;
-        it grows as I grow.
-      </p>
-      <p class="about-text">
-        Currently experimenting, building, and learning in public. Everything you see here
-        was made from scratch — and it'll keep evolving.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section class="section" id="skills">
-  <div class="section-label">02 — Stack</div>
-  <div class="skills-grid">
-    <div class="skill-card">
-      <div class="skill-number">01</div>
-      <div class="skill-title">Frontend Dev</div>
-      <div class="skill-tags">
-        <span class="tag">HTML</span>
-        <span class="tag">CSS</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">Responsive</span>
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#top" aria-label="Rey — home">REY<span>.</span></a>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#build">What I build</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#nfts">NFTs</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode"><span id="theme-icon" aria-hidden="true">☀</span><span id="theme-label">Light</span></button>
+        <a class="nav-cta" href="#contact">Let’s connect ↗</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
-    <div class="skill-card">
-      <div class="skill-number">02</div>
-      <div class="skill-title">Design</div>
-      <div class="skill-tags">
-        <span class="tag">UI/UX</span>
-        <span class="tag">Figma</span>
-        <span class="tag">Typography</span>
-        <span class="tag">Branding</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill"><i aria-hidden="true"></i> Available for work · Worldwide</span>
+        <h1>REY<span class="dot">.</span></h1>
+        <p class="hero-role">Software developer<br>building for <em>Web3.</em></p>
+        <div class="hero-grid">
+          <p class="hero-desc">
+            I code and ship <strong>Web3 tools, NFT tools and tools for content creators</strong>,
+            plus websites for business owners, small businesses and companies.
+            I also manage and moderate Web3 communities.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">Let’s connect ↗</a>
+            <a class="btn btn-ghost" href="https://t.me/reysinnercircle" target="_blank" rel="noopener">Rey’s Inner Circle ↗</a>
+          </div>
+        </div>
+        <div class="hero-meta" aria-label="Quick facts">
+          <span><b>Based in</b> Lagos, Nigeria</span>
+          <span><b>Working</b> Worldwide</span>
+          <span><b>Focus</b> Web3 · NFTs · Creators · Business</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track">
+        <span>Web3 tools <b>■</b></span><span>NFT tools <b>■</b></span><span>Creator tools <b>■</b></span><span>Business websites <b>■</b></span><span>Community <b>■</b></span>
       </div>
     </div>
-    <div class="skill-card">
-      <div class="skill-number">03</div>
-      <div class="skill-title">Tools</div>
-      <div class="skill-tags">
-        <span class="tag">Git</span>
-        <span class="tag">GitHub</span>
-        <span class="tag">VS Code</span>
-        <span class="tag">Chrome DevTools</span>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="label reveal">01 — About</div>
+        <div class="about-grid">
+          <h2 class="reveal">I code.<br>I build.<br><span class="accent">I ship.</span></h2>
+          <div class="reveal">
+            <p class="lead">Hey, I’m <strong>Rey</strong>, a software developer based in Lagos, Nigeria. I shape ideas into products people actually use.</p>
+            <p class="lead">My focus is Web3: tools for NFTs, tools for content creators and full Web3 projects. I also build websites for businesses that need a sharp, fast presence online.</p>
+            <p class="lead">Alongside the code, I manage and moderate Web3 communities — and I’m growing my own, <strong>Rey’s Inner Circle</strong>. As a strategic observer of on-chain systems, I build around how the chain and its people really behave.</p>
+          </div>
+        </div>
+        <div class="principles">
+          <article class="principle reveal"><div class="num">/ 01</div><h3>Observe</h3><p>Watch how on-chain systems and their people really behave before building.</p></article>
+          <article class="principle reveal"><div class="num">/ 02</div><h3>Build</h3><p>Turn the idea into a clean, working product — no fluff, no bloat.</p></article>
+          <article class="principle reveal"><div class="num">/ 03</div><h3>Ship</h3><p>Put it in people’s hands, listen, and keep improving it.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="build">
+      <div class="wrap">
+        <div class="label reveal">02 — What I build</div>
+        <h2 class="reveal">Tools people<br><span class="accent">actually use.</span></h2>
+        <div class="cards">
+          <article class="card reveal"><div class="num">01</div><h3>Web3 projects</h3><p>Frontends and tools for Web3 projects: mint pages, dashboards and community tools that work with real wallets and real chain data.</p><div class="tags"><span class="tag">Web3</span><span class="tag">Frontend</span><span class="tag">Wallets</span></div></article>
+          <article class="card reveal"><div class="num">02</div><h3>NFT tools</h3><p>Tools for tracking mints, checking wallet eligibility and reading transaction history, like Mint Raider.</p><div class="tags"><span class="tag">NFTs</span><span class="tag">Mint tracking</span><span class="tag">On-chain data</span></div></article>
+          <article class="card reveal"><div class="num">03</div><h3>Creator tools</h3><p>Tools that help content creators run, grow and understand their audience.</p><div class="tags"><span class="tag">Creators</span><span class="tag">Automation</span><span class="tag">Bots</span></div></article>
+          <article class="card reveal"><div class="num">04</div><h3>Business websites</h3><p>Fast, clean websites for business owners, small businesses and companies that need a sharp presence online.</p><div class="tags"><span class="tag">Websites</span><span class="tag">Responsive</span><span class="tag">SEO basics</span></div></article>
+        </div>
+        <div class="process">
+          <article class="reveal"><div class="num">Step 01</div><h3>Brief</h3><p>You tell me what you need, who it’s for and what it must do.</p></article>
+          <article class="reveal"><div class="num">Step 02</div><h3>Design</h3><p>I plan the structure and the look so you see it before it’s built.</p></article>
+          <article class="reveal"><div class="num">Step 03</div><h3>Build</h3><p>I code it, test it on real devices and share progress as I go.</p></article>
+          <article class="reveal"><div class="num">Step 04</div><h3>Launch</h3><p>I deploy it, hand it over and stay around for fixes.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="label reveal">03 — Projects</div>
+        <h2 class="reveal">Built, shipped<br><span class="accent">&amp; building.</span></h2>
+        <p class="lead reveal">Real products, live links — plus what’s cooking right now.</p>
+        <div class="project-grid">
+          <a class="project reveal" href="https://mint-raider.veezdev.workers.dev/" target="_blank" rel="noopener">
+            <div class="project-top"><h3>Mint Raider</h3><span class="status">Live</span></div>
+            <p>Track wallet mints, check eligible mints by time period and view wallet history without connecting a wallet.</p>
+            <div class="tags"><span class="tag">Web3</span><span class="tag">Minting</span><span class="tag">Wallet tracking</span></div>
+            <span class="project-link">Visit site ↗</span>
+          </a>
+          <a class="project reveal" href="https://t.me/VeilmintBot" target="_blank" rel="noopener">
+            <div class="project-top"><h3>Veilmint Bot</h3><span class="status">Running</span></div>
+            <p>A Telegram mint and trading bot that runs inside the chat.</p>
+            <div class="tags"><span class="tag">Telegram</span><span class="tag">Bot</span><span class="tag">Web3</span></div>
+            <span class="project-link">Open @VeilmintBot ↗</span>
+          </a>
+          <a class="project reveal" href="https://jml-fellowship.vercel.app/" target="_blank" rel="noopener">
+            <div class="project-top"><h3>Prayer Platform</h3><span class="status">Live</span></div>
+            <p>A fellowship platform: installable app with push notifications, videos, inspirations and an admin dashboard.</p>
+            <div class="tags"><span class="tag">PWA</span><span class="tag">Supabase</span><span class="tag">Admin dashboard</span></div>
+            <span class="project-link">Visit site ↗</span>
+          </a>
+          <a class="project reveal" href="https://wishmas-2zq.pages.dev/" target="_blank" rel="noopener">
+            <div class="project-top"><h3>Wishmas</h3><span class="status">Live</span></div>
+            <p>A Christmas wishlist website for everyone: tick your wishes, turn them into a card, send it to your people — and release it to the universe with faith.</p>
+            <div class="tags"><span class="tag">Web app</span><span class="tag">Sharing</span><span class="tag">Cloudflare</span></div>
+            <span class="project-link">Visit site ↗</span>
+          </a>
+          <article class="project reveal">
+            <div class="project-top"><h3>KREVA</h3><span class="status lime">In progress</span></div>
+            <p>An EVM-based Web3 social and NFT discovery platform — half NFT discovery, collections and communities; half social, quests and everyday on-chain activity.</p>
+            <div class="tags"><span class="tag">Web3 social</span><span class="tag">NFT discovery</span><span class="tag">EVM</span></div>
+            <span class="project-link">Collect · Connect · Belong</span>
+          </article>
+          <a class="project reveal" href="https://t.me/reysinnercircle" target="_blank" rel="noopener">
+            <div class="project-top"><h3>Rey’s Inner Circle</h3><span class="status">Join</span></div>
+            <p>My own Web3 community on Telegram — built, managed and moderated by me, for people who want real talk on-chain.</p>
+            <div class="tags"><span class="tag">Community</span><span class="tag">Telegram</span><span class="tag">Moderation</span></div>
+            <span class="project-link">Join the circle ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="label reveal">04 — Experience</div>
+        <h2 class="reveal">In the rooms<br><span class="accent">where it happens.</span></h2>
+        <div class="exp-list">
+          <article class="exp reveal">
+            <div class="exp-date">Jan 2025 — Present</div>
+            <div><h3>Community Moderator</h3><div class="company">Quack AI</div>
+            <p>Kept multiple channels structured: monitoring activity, enforcing community standards, handling FAQs at speed and running campaigns. Designed game-style engagement challenges for members.</p>
+            <div class="tags"><span class="tag">Discord</span><span class="tag">Telegram</span><span class="tag">Moderation</span><span class="tag">AI x Web3</span></div></div>
+          </article>
+          <article class="exp reveal">
+            <div class="exp-date">Apr 2025 — Sep 2025</div>
+            <div><h3>Community Rep</h3><div class="company">Belong Network</div>
+            <p>First point of contact for new members. Broke tokenomics, rewards and campaigns into plain language people could act on, coordinated engagement drives around key events, and was frontline defence against spam and scams.</p>
+            <div class="tags"><span class="tag">Onboarding</span><span class="tag">Tokenomics</span><span class="tag">DeFi</span><span class="tag">Scam prevention</span></div></div>
+          </article>
+          <article class="exp reveal">
+            <div class="exp-date">2024</div>
+            <div><h3>Ambassador</h3><div class="company">Mitosis Org</div>
+            <p>Turned complex technical concepts into stories real people could understand. Hosted Spaces, created educational content and led awareness campaigns.</p>
+            <div class="tags"><span class="tag">Content</span><span class="tag">Twitter Spaces</span><span class="tag">Education</span><span class="tag">GameFi</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="wrap">
+        <div class="label reveal">05 — Case studies</div>
+        <h2 class="reveal">Deep dives,<br><span class="accent">real builds.</span></h2>
+        <div class="case-grid">
+          <article class="case reveal">
+            <div class="cat">Web App / Community</div><h3>Prayer Platform</h3>
+            <p>A full platform for The Winning Family fellowship, built to run itself from one admin page.</p>
+            <ul>
+              <li>Installable app (PWA) with push notifications for new inspirations, videos, announcements and Word of the Month</li>
+              <li>Weekly prayer points with a dated archive and previous/next week buttons</li>
+              <li>Videos from YouTube, Vimeo, Instagram, Facebook or direct upload, with reactions, comments and share links that open the exact video</li>
+              <li>Admin dashboard: post, edit and delete content, moderate comments, export sign-ups to Excel/CSV and one-click backup</li>
+              <li>Daily keep-alive check so the database never auto-pauses</li>
+              <li>Next: events with an attend counter, and a birthdays tab</li>
+            </ul>
+            <span class="status">Live · write-up coming</span>
+          </article>
+          <article class="case reveal">
+            <div class="cat">Web3 / Product</div><h3>Mint Raider</h3>
+            <p>A site that tracks NFT mints by wallet, built for three jobs.</p>
+            <ul>
+              <li>Check every eligible NFT mint for a wallet within a chosen time period</li>
+              <li>Keep track of all wallet mints</li>
+              <li>Open wallet profiles and transaction history without connecting a wallet</li>
+              <li>Next: real-time instant push</li>
+            </ul>
+            <span class="status">Live · write-up coming</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="stack">
+      <div class="wrap">
+        <div class="label reveal">06 — Stack</div>
+        <h2 class="reveal">What I<br><span class="accent">work with.</span></h2>
+        <div class="stack-grid">
+          <article class="stack-card reveal"><h3>Software Development</h3><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Websites</span><span class="tag">Web3 tools</span><span class="tag">PWAs</span><span class="tag">Supabase</span><span class="tag">Admin dashboards</span><span class="tag">Telegram bots</span><span class="tag">Git / GitHub</span></div></article>
+          <article class="stack-card reveal"><h3>Web3</h3><div class="tags"><span class="tag">Wallets</span><span class="tag">EVM basics</span><span class="tag">Minting</span><span class="tag">Tokenomics</span><span class="tag">DeFi</span><span class="tag">On-chain analysis</span></div></article>
+          <article class="stack-card reveal"><h3>Community &amp; Growth</h3><div class="tags"><span class="tag">Discord</span><span class="tag">Telegram</span><span class="tag">Moderation</span><span class="tag">Campaigns</span><span class="tag">Onboarding</span><span class="tag">Scam prevention</span></div></article>
+          <article class="stack-card reveal"><h3>Design</h3><div class="tags"><span class="tag">UI/UX</span><span class="tag">Figma</span><span class="tag">Typography</span><span class="tag">Branding</span></div></article>
+          <article class="stack-card reveal"><h3>Tools</h3><div class="tags"><span class="tag">VS Code</span><span class="tag">Chrome DevTools</span><span class="tag">Dune</span></div></article>
+          <article class="stack-card reveal"><h3>Currently Learning</h3><div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Solidity</span><span class="tag">ethers.js</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="nfts">
+      <div class="wrap">
+        <div class="label reveal">07 — NFTs</div>
+        <h2 class="reveal">Part of<br><span class="accent">my story.</span></h2>
+        <p class="lead reveal">This portfolio is about me and my work — NFTs are one part of that. If you’re curious, step inside.</p>
+        <button class="nft-teaser reveal" id="nft-open" type="button" aria-haspopup="dialog">
+          <span class="nft-teaser-copy">
+            <span class="nft-count">41 pieces · Minted by Rey</span>
+            <h3>The NFT gallery</h3>
+            <p>Pieces I’ve minted along the way — some still in my wallet, some already sold. Open the gallery to browse them all.</p>
+            <span class="nft-open">Open gallery ↗</span>
+          </span>
+          <span class="nft-collage" aria-hidden="true">
+            <img src="assets/nfts/nft-09.webp" alt="" loading="lazy">
+            <img src="assets/nfts/nft-21.webp" alt="" loading="lazy">
+            <img src="assets/nfts/nft-10.webp" alt="" loading="lazy">
+            <img src="assets/nfts/nft-06.webp" alt="" loading="lazy">
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="label reveal">08 — Contact</div>
+        <div class="contact-box reveal">
+          <h2>Let’s talk.<br><span class="accent">Build. Create.</span></h2>
+          <p class="lead">Have a Web3 product, a tool your community needs, or a business that needs a proper website? My door is open — worldwide.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:veezdev@gmail.com"><b>Email</b><span>veezdev@gmail.com ↗</span></a>
+            <a class="contact-link" href="https://t.me/dammyy_vsz" target="_blank" rel="noopener"><b>Telegram</b><span>@dammyy_vsz ↗</span></a>
+            <a class="contact-link" href="https://t.me/reysinnercircle" target="_blank" rel="noopener"><b>Telegram Channel</b><span>Rey’s Inner Circle ↗</span></a>
+            <a class="contact-link" href="https://x.com/Dammyy_vsz" target="_blank" rel="noopener"><b>X / Twitter</b><span>@Dammyy_vsz ↗</span></a>
+            <a class="contact-link" href="https://github.com/vsz-dev" target="_blank" rel="noopener"><b>GitHub</b><span>vsz-dev ↗</span></a>
+            <a class="contact-link" href="https://www.linkedin.com/in/dammyyvsz" target="_blank" rel="noopener"><b>LinkedIn</b><span>dammyyvsz ↗</span></a>
+            <button class="contact-link" type="button" data-copy="dammyy_vsz"><b>Discord</b><span>dammyy_vsz · tap to copy</span></button>
+          </div>
+          <div class="onchain">
+            <div><b>On-chain</b><br><code>0xb5Fe0ececD0638421A4947d5A0B4E33ea68c38D2</code></div>
+            <div class="cta-row">
+              <button class="btn btn-ghost" type="button" data-copy="0xb5Fe0ececD0638421A4947d5A0B4E33ea68c38D2">Copy address</button>
+              <a class="btn btn-ghost" href="https://etherscan.io/address/0xb5Fe0ececD0638421A4947d5A0B4E33ea68c38D2" target="_blank" rel="noopener">Etherscan ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> <span class="hl">Rey</span></span>
+      <span>Designed &amp; coded by <span class="hl">Rey</span> ■</span>
+    </div>
+  </footer>
+
+
+  <dialog class="gallery" id="nft-gallery" aria-label="NFT gallery">
+    <div class="gallery-head">
+      <div>
+        <h3>Minted by Rey</h3>
+        <p>41 pieces · click any piece to view it up close</p>
+      </div>
+      <button class="icon-btn" id="gallery-close" aria-label="Close gallery">×</button>
+    </div>
+    <div class="gallery-body">
+      <div class="gallery-view" id="gallery-view">
+        <div class="nft-grid" id="nft-grid"></div>
+      </div>
+      <div class="detail" id="nft-detail" hidden>
+        <div class="lightbox-media" id="lightbox-media"></div>
+        <div class="lightbox-bar">
+          <div>
+            <div class="lightbox-title" id="lightbox-title">Mint #684</div>
+            <div class="lightbox-sub">Minted by Rey</div>
+          </div>
+          <div class="lightbox-actions">
+            <button class="icon-btn" id="lightbox-back" aria-label="Back to gallery">▦</button>
+            <button class="icon-btn" id="lightbox-prev" aria-label="Previous NFT">←</button>
+            <button class="icon-btn" id="lightbox-next" aria-label="Next NFT">→</button>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="skill-card">
-      <div class="skill-number">04</div>
-      <div class="skill-title">Currently Learning</div>
-      <div class="skill-tags">
-        <span class="tag">React</span>
-        <span class="tag">Node.js</span>
-        <span class="tag">APIs</span>
-        <span class="tag">More...</span>
-      </div>
-    </div>
-  </div>
-</section>
+  </dialog>
 
-<!-- CONTACT -->
-<section class="section" id="contact">
-  <div class="section-label">03 — Contact</div>
-  <div class="contact-inner">
-    <div class="contact-heading">
-      Let's<br><span class="accent">talk.</span><br>Build.<br><span style="color:var(--muted)">Create.</span>
-    </div>
-    <div class="contact-right">
-      <a class="social-link" href="https://github.com/vsz-dev" target="_blank" rel="noopener">
-        <div>
-          <div class="social-platform">GitHub</div>
-          <div class="social-handle">vsz-dev (dammyy)</div>
-        </div>
-        <span class="social-arrow">→</span>
-      </a>
-      <a class="social-link" href="https://x.com/Dammyy_vsz" target="_blank" rel="noopener">
-        <div>
-          <div class="social-platform">X / Twitter</div>
-          <div class="social-handle">@Dammyy_vsz</div>
-        </div>
-        <span class="social-arrow">→</span>
-      </a>
-      <a class="social-link" href="https://www.linkedin.com/in/dammyyvsz" target="_blank" rel="noopener">
-        <div>
-          <div class="social-platform">LinkedIn</div>
-          <div class="social-handle">dammyyvsz</div>
-        </div>
-        <span class="social-arrow">→</span>
-      </a>
-      <a class="social-link" href="https://t.me/dammyy_vsz" target="_blank" rel="noopener">
-        <div>
-          <div class="social-platform">Telegram</div>
-          <div class="social-handle">@dammyy_vsz</div>
-        </div>
-        <span class="social-arrow">→</span>
-      </a>
-      <a class="social-link" href="#" onclick="return false;">
-        <div>
-          <div class="social-platform">Discord</div>
-          <div class="social-handle">dammyy_vsz</div>
-        </div>
-        <span class="social-arrow">→</span>
-      </a>
-    </div>
-  </div>
-</section>
+  <script>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-copy">© 2026 <span>Oluwadamilarey</span> — Built from scratch</div>
-  <div class="footer-copy">Designed & coded by <span>Dammyy</span> &#9632;</div>
-</footer>
+    // Light / dark mode (dark by default, choice remembered)
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeLabel = document.getElementById('theme-label');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const light = theme === 'light';
+      themeIcon.textContent = light ? '☾' : '☀';
+      themeLabel.textContent = light ? 'Dark' : 'Light';
+      themeToggle.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+      if (themeMeta) themeMeta.setAttribute('content', light ? '#f4f7ef' : '#070907');
+      try { localStorage.setItem('rey-theme', theme); } catch (e) {}
+    }
+    applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+    themeToggle.addEventListener('click', () => {
+      applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+    });
 
-<script>
-  // Custom cursor
-  const cursor = document.getElementById('cursor');
-  document.addEventListener('mousemove', e => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-  });
-  document.querySelectorAll('a, button, .skill-card').forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-  });
-</script>
+    // Nav background on scroll
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+
+    // Mobile menu
+    const toggle = document.getElementById('nav-toggle');
+    const links = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    links.addEventListener('click', e => {
+      if (e.target.closest('a')) {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Seamless marquee
+    const track = document.getElementById('marquee-track');
+    track.innerHTML += track.innerHTML;
+
+    // Reveal on scroll
+    const io = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+
+    // NFT gallery
+    const NFTS = [
+      {"n": 684, "type": "image", "src": "assets/nfts/nft-09.webp"},
+      {"n": 563, "type": "image", "src": "assets/nfts/nft-13.webp"},
+      {"n": 520, "type": "image", "src": "assets/nfts/nft-14.webp"},
+      {"n": 681, "type": "image", "src": "assets/nfts/nft-30.webp"},
+      {"n": 71, "type": "image", "src": "assets/nfts/nft-31.webp"},
+      {"n": 570, "type": "image", "src": "assets/nfts/nft-37.webp"},
+      {"n": 750, "type": "image", "src": "assets/nfts/nft-39.webp"},
+      {"n": 808, "type": "image", "src": "assets/nfts/nft-21.webp"},
+      {"n": 106, "type": "image", "src": "assets/nfts/nft-22.webp"},
+      {"n": 104, "type": "image", "src": "assets/nfts/nft-23.webp"},
+      {"n": 121, "type": "image", "src": "assets/nfts/nft-24.webp"},
+      {"n": 172, "type": "image", "src": "assets/nfts/nft-10.webp"},
+      {"n": 998, "type": "image", "src": "assets/nfts/nft-20.webp"},
+      {"n": 567, "type": "image", "src": "assets/nfts/nft-38.webp"},
+      {"n": 667, "type": "image", "src": "assets/nfts/nft-06.webp"},
+      {"n": 281, "type": "image", "src": "assets/nfts/nft-08.webp"},
+      {"n": 526, "type": "image", "src": "assets/nfts/nft-42.webp"},
+      {"n": 29, "type": "image", "src": "assets/nfts/nft-15.webp"},
+      {"n": 725, "type": "image", "src": "assets/nfts/nft-16.webp"},
+      {"n": 995, "type": "image", "src": "assets/nfts/nft-40.webp"},
+      {"n": 349, "type": "image", "src": "assets/nfts/nft-41.webp"},
+      {"n": 47, "type": "image", "src": "assets/nfts/nft-04.webp"},
+      {"n": 662, "type": "image", "src": "assets/nfts/nft-05.webp"},
+      {"n": 307, "type": "image", "src": "assets/nfts/nft-07.webp"},
+      {"n": 521, "type": "image", "src": "assets/nfts/nft-17.webp"},
+      {"n": 41, "type": "image", "src": "assets/nfts/nft-18.webp"},
+      {"n": 78, "type": "image", "src": "assets/nfts/nft-19.webp"},
+      {"n": 866, "type": "image", "src": "assets/nfts/nft-32.webp"},
+      {"n": 504, "type": "image", "src": "assets/nfts/nft-33.webp"},
+      {"n": 970, "type": "image", "src": "assets/nfts/nft-25.webp"},
+      {"n": 951, "type": "image", "src": "assets/nfts/nft-26.webp"},
+      {"n": 532, "type": "image", "src": "assets/nfts/nft-27.webp"},
+      {"n": 885, "type": "image", "src": "assets/nfts/nft-28.webp"},
+      {"n": 528, "type": "image", "src": "assets/nfts/nft-34.webp"},
+      {"n": 547, "type": "image", "src": "assets/nfts/nft-43.webp"},
+      {"n": 33, "type": "image", "src": "assets/nfts/nft-44.webp"},
+      {"n": 649, "type": "image", "src": "assets/nfts/nft-11.webp"},
+      {"n": 298, "type": "image", "src": "assets/nfts/nft-12.webp"},
+      {"n": 351, "type": "video", "src": "assets/nfts/nft-29.mp4", "poster": "assets/nfts/nft-29-poster.webp"},
+      {"n": 770, "type": "image", "src": "assets/nfts/nft-35.webp"},
+      {"n": 77, "type": "image", "src": "assets/nfts/nft-36.webp"}
+    ];
+    const grid = document.getElementById('nft-grid');
+    const lightbox = document.getElementById('nft-gallery');
+    const galleryView = document.getElementById('gallery-view');
+    const detailView = document.getElementById('nft-detail');
+    const lightboxMedia = document.getElementById('lightbox-media');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    let currentNft = 0;
+    const pad = n => String(n).padStart(2, '0');
+    NFTS.forEach((nft, i) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'nft-card';
+      card.setAttribute('aria-label', 'View Mint #' + pad(nft.n));
+      const media = nft.type === 'video'
+        ? '<video src="' + nft.src + '" poster="' + nft.poster + '" muted loop playsinline preload="metadata"></video><span class="nft-badge">Video</span>'
+        : '<img src="' + nft.src + '" alt="NFT Mint #' + pad(nft.n) + ' minted by Rey" loading="lazy">';
+      card.innerHTML = '<div class="nft-media">' + media + '</div>' +
+        '<div class="nft-caption"><strong>Mint #' + pad(nft.n) + '</strong><span>View ↗</span></div>';
+      card.addEventListener('click', () => openNft(i));
+      const video = card.querySelector('video');
+      if (video) {
+        card.addEventListener('mouseenter', () => video.play().catch(() => {}));
+        card.addEventListener('mouseleave', () => { video.pause(); video.currentTime = 0; });
+      }
+      grid.appendChild(card);
+    });
+    function openNft(i) {
+      currentNft = (i + NFTS.length) % NFTS.length;
+      const nft = NFTS[currentNft];
+      lightboxTitle.textContent = 'Mint #' + pad(nft.n);
+      lightboxMedia.innerHTML = nft.type === 'video'
+        ? '<video src="' + nft.src + '" poster="' + nft.poster + '" controls autoplay loop playsinline></video>'
+        : '<img src="' + nft.src + '" alt="NFT Mint #' + pad(nft.n) + ' minted by Rey">';
+      galleryView.hidden = true;
+      detailView.hidden = false;
+      document.querySelector('.gallery-body').scrollTop = 0;
+      if (!lightbox.open) lightbox.showModal();
+    }
+    function showGallery() {
+      detailView.hidden = true;
+      galleryView.hidden = false;
+      lightboxMedia.innerHTML = '';
+    }
+    document.getElementById('nft-open').addEventListener('click', () => {
+      showGallery();
+      lightbox.showModal();
+    });
+    document.getElementById('lightbox-back').addEventListener('click', showGallery);
+    document.getElementById('gallery-close').addEventListener('click', () => lightbox.close());
+    document.getElementById('lightbox-prev').addEventListener('click', () => openNft(currentNft - 1));
+    document.getElementById('lightbox-next').addEventListener('click', () => openNft(currentNft + 1));
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
+    lightbox.addEventListener('close', showGallery);
+    document.addEventListener('keydown', e => {
+      if (!lightbox.open) return;
+      if (e.key === 'ArrowLeft') openNft(currentNft - 1);
+      if (e.key === 'ArrowRight') openNft(currentNft + 1);
+    });
+
+
+    // Copy buttons (Discord handle, wallet address)
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const original = btn.innerHTML;
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          btn.innerHTML = '<b>Copied ✓</b>';
+        } catch (e) {
+          btn.innerHTML = '<b>' + btn.dataset.copy + '</b>';
+        }
+        setTimeout(() => { btn.innerHTML = original; }, 1800);
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
